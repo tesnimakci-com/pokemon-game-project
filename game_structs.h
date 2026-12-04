@@ -16,5 +16,19 @@ typedef struct{
     TypeEffect effects[19];
 } Type;
 
+/*-----MoveCategory-----*/
 
+typedef enum{
+    PHYSICAL,
+    SPECIAL
+} MoveCategory;
+
+/*-----Move-----*/
+typedef struct{
+    char name[50];
+    Type type;
+    MoveCategory category;
+    float power;
+    int range;
+} Move;
 
