@@ -32,3 +32,44 @@ typedef struct{
     int range;
 } Move;
 
+/*-----position-----*/
+
+typedef struct{
+    char name[50];
+    Type types[2];
+} Position;
+
+/*-----pokemon-----*/
+
+typedef struct{
+    char name[50];
+    Type types[2];
+
+    int maxHP;
+    int currentHP;
+    int attack;
+    int defense;
+    int spAtk;
+    int spDef;
+    int speed;
+
+    Move moves[4];
+} Pokemon;
+
+/*-----Player-----*/
+
+typedef struct{
+    char name[50];
+    Pokemon Pokemons[6];
+    int currentIndex;
+    Position position;
+} Player;
+
+/*-----RoundLog-----*/
+
+typedef struct{
+    int roundNumber;
+    char summary[200];
+} RoundLog;
+
+#endif
