@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "funcions.h"
 
 void initializeTypes(Type types[]){
@@ -12,6 +13,13 @@ void initializeTypes(Type types[]){
     int j;
 
     for (i = 0; i < 18; i++){
-        
+        fscanf(file, "%49s" , types[i].name);
+        for (j = 0; j < 18; j++)
+{
+    fscanf(file, "%49s %f"
+       types[i].effects[j].defName,
+       &types[i].effects[j].multiplier);
+       strcpy(types[i].effects[j].atkName, types[i].name);
+}
     }
 }
