@@ -143,5 +143,6 @@ void initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]){
                 (*pokemons)[i].types[1] = types[j];
             }
         }
+        (*pokemons)[i].currentHP = (*pokemons)[i].maxHP;
     }
 }
