@@ -20,6 +20,9 @@ int main(){
 
     printf("Total Moves: %d\n", moveCount);
     printf("Total Pokemons: %d\n", pokemonCount);
+     
+    int randomIndex = rand() % pokemonCount;
+    printf(" Random Pokemon: %s\n", pokemons[randomIndex].name);
 
     return 0;
 
