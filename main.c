@@ -45,15 +45,19 @@ int main()
         int randomIndex1;
         int randomIndex2;
 
-        do {
+    do{
             randomIndex1 = rand() % pokemonCount;
-        } while (isPokemonInTeam(player1, pokemons[randomIndex1], i));
+    } 
+    while (isPokemonInTeam(player1, pokemons[randomIndex1], i));
 
-        do {
-            randomIndex2 = rand() % pokemonCount;        }
-    } while (isPokemonInTeam(player2, pokemons[randomIndex2], i));
-    player1.pokemons[i] = pokemons[randomIndex1];
-    player2.pokemons[i] = pokemons[randomIndex2];
+    do{
+            randomIndex2 = rand() % pokemonCount;
+    } 
+    while (isPokemonInTeam(player2, pokemons[randomIndex2], i));
+
+        player1.Pokemons[i] = pokemons[randomIndex1];
+        player2.Pokemons[i] = pokemons[randomIndex2];
+    }
 
     printf("Total Moves: %d\n", moveCount);
     printf("Total Pokemons: %d\n", pokemonCount);
