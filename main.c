@@ -4,6 +4,16 @@
 #include <time.h>
 #include "functions.h"
 
+    int isPokemonInTeam(Player player , Pokemon pokemon , int count){
+        int i;
+        for (i = 0; i < count; i++){
+            if (strcmp(player.Pokemons[i].name, pokemon.name) == 0){
+                return 1;
+            }
+        }
+        return 0;
+    }
+
 int main()
 {
     Type types[18];
@@ -31,17 +41,31 @@ int main()
 
     int i;
 
-    for (i = 0; i < 6; i++)
-    {
-        int randomIndex1 = rand() % pokemonCount;
-        int randomIndex2 = rand() % pokemonCount;
+    for (i = 0; i < 6; i++){
+        int randomIndex1;
+        int randomIndex2;
 
-        player1.Pokemons[i] = pokemons[randomIndex1];
-        player2.Pokemons[i] = pokemons[randomIndex2];
-    }
+        do {
+            randomIndex1 = rand() % pokemonCount;
+        } while (isPokemonInTeam(player1, pokemons[randomIndex1], i));
+
+        do {
+            randomIndex2 = rand() % pokemonCount;        }
+    } while (isPokemonInTeam(player2, pokemons[randomIndex2], i));
+    player1.pokemons[i] = pokemons[randomIndex1];
+    player2.pokemons[i] = pokemons[randomIndex2];
 
     printf("Total Moves: %d\n", moveCount);
     printf("Total Pokemons: %d\n", pokemonCount);
+
+    printf("\n%s's Team:\n", player1.name);
+    for (i = 0; i < 6; i++){
+        printf("%d. %s\n", i + 1 , player1.Pokemons[i].name);
+    }
+    printf("\n%s's Team:\n", player2.name);
+    for (i = 0; i < 6; i++){
+        printf("%d. %s\n", i + 1, player2.Pokemons[i].name);
+    }
 
     return 0;
 }
