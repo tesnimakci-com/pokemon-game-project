@@ -27,6 +27,46 @@
     return 0;
 }
 
+float getTypeMultiplier(Type attackType, Type defenderType){
+    int i;
+
+    for (i = 0; i < 19; i++){
+        if (strcmp(attackType.effects[i].defName, defenderType.name) == 0){
+            return attackType.effects[i].multiplier;
+        }
+    }
+
+    return 1.0;
+}
+
+float calculateDamage(Pokemon attacker, Pokemon defender, Move move){
+    float damage;
+    float typeMultiplier1;
+    float typeMultiplier2;
+    int criticalHit;
+
+    if (move.category == PHYSICAL){
+        damage = (move.power * attacker.attack) / defender.defense;
+    }
+    else{
+        damage = (move.power * attacker.spAtk) / defender.spDef;
+    }
+
+    typeMultiplier1 = getTypeMultiplier(move.type, defender.types[0]);
+    typeMultiplier2 = getTypeMultiplier(move.type, defender.types[1]);
+
+    damage = damage * typeMultiplier1 * typeMultiplier2;
+    
+    if (strcmp(move.type.name, attacker.types[0].name) == 0 || strcmp(move.type.name, attacker.types[1].name) == 0){
+        damage = damage * 1.5;
+    }
+    criticalHit = rand() % 100;
+    if (criticalHit < 10){
+        damage = damage * 2;
+    }
+    return damage;
+}
+
 int main()
 {
     Type types[18];
