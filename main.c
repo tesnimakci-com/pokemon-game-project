@@ -59,17 +59,40 @@ int main()
         player2.Pokemons[i] = pokemons[randomIndex2];
     }
 
+    for (i = 0; i < 6; i++){
+        int j;
+        for (j = 0; j < 4; j++){
+            int randomMoveIndex1 = rand() % moveCount;
+            int randomMoveIndex2 = rand() % moveCount;
+            
+            player1.Pokemons[i].moves[j] = moves[randomMoveIndex1];
+            player2.Pokemons[i].moves[j] = moves[randomMoveIndex2];
+        }
+    }
+
     printf("Total Moves: %d\n", moveCount);
     printf("Total Pokemons: %d\n", pokemonCount);
 
     printf("\n%s's Team:\n", player1.name);
     for (i = 0; i < 6; i++){
         printf("%d. %s\n", i + 1 , player1.Pokemons[i].name);
+        int j;
+        for (j = 0; j < 4; j++){
+            printf("  - %s\n", player1.Pokemons[i].moves[j].name);
+        }
     }
     printf("\n%s's Team:\n", player2.name);
     for (i = 0; i < 6; i++){
         printf("%d. %s\n", i + 1, player2.Pokemons[i].name);
+        int j;
+        for (j = 0; j < 4; j++){
+            printf("  - %s\n", player2.Pokemons[i].moves[j].name);
+        }
     }
 
     return 0;
+
+    free(moves);
+    free(pokemons);
+    
 }
