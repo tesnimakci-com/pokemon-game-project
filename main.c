@@ -45,6 +45,8 @@ float calculateDamage(Pokemon attacker, Pokemon defender, Move move){
     float typeMultiplier2;
     int criticalHit;
 
+
+
     if (move.category == PHYSICAL){
         damage = (move.power * attacker.attack) / defender.defense;
     }
@@ -79,6 +81,7 @@ int main()
 
     Player player1;
     Player player2;
+    float damage;
 
     srand(time(NULL));
 
@@ -91,7 +94,7 @@ int main()
 
     player1.currentIndex = 0;
     player2.currentIndex = 0;
-
+    
     int i;
 
     for (i = 0; i < 6; i++){
@@ -132,6 +135,13 @@ int main()
         player2.Pokemons[i].moves[j] = moves[randomMoveIndex2];
     }
 }
+    damage = calculateDamage(
+        player1.Pokemons[0],
+        player2.Pokemons[0],
+        player1.Pokemons[0].moves[0]
+    );
+    printf("\nDamage: %.2f\n", damage);
+
 
     printf("Total Moves: %d\n", moveCount);
     printf("Total Pokemons: %d\n", pokemonCount);
@@ -152,7 +162,7 @@ int main()
             printf("  - %s\n", player2.Pokemons[i].moves[j].name);
         }
     }
-   
+
     free(moves);
     free(pokemons);
     
