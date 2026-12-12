@@ -123,7 +123,6 @@ void initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]){
 
         for (i = 0; i < *pokemonCount; i++){
         fscanf(file, "%49s %49s %49s %d %d %d %d %d %d",
-        
             (*pokemons)[i].name,
             type1Name,
             type2Name,
@@ -134,6 +133,10 @@ void initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]){
             &(*pokemons)[i].spDef,
             &(*pokemons)[i].speed);
 
+            if (strcmp(type2Name, "-") == 0){
+                strcpy(type2Name, "None");
+            }
+
                     for (j = 0; j < 18; j++){
             if (strcmp(type1Name, types[j].name) == 0){
                 (*pokemons)[i].types[0] = types[j];
@@ -143,6 +146,11 @@ void initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]){
                 (*pokemons)[i].types[1] = types[j];
             }
         }
+
+        if (strcmp(type2Name, "None") == 0){
+            strcpy((*pokemons)[i].types[1].name, "None");
+        }
+
         (*pokemons)[i].currentHP = (*pokemons)[i].maxHP;
     }
         fclose(file);
