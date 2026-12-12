@@ -11,7 +11,7 @@ void initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]);
 
 float calculateDamage(Pokemon attacker , Pokemon defender , Move move);
 
-void applyDamage(Pokemon *attacker, Pokemon *defender, Move move);
+void applyDamage(Pokemon *attacker, Pokemon *defender, Move move, RoundLog *log);
 
 void initialize(Player *player1, Player *player2,
     Move **moves, int *moveCount,
