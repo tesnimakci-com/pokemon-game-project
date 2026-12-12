@@ -35,8 +35,8 @@ typedef struct{
 /*-----position-----*/
 
 typedef struct{
-    char name[50];
-    Type types[2];
+    int x;
+    int y;
 } Position;
 
 /*-----pokemon-----*/
