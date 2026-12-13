@@ -1,5 +1,3 @@
-
-
 # `Pokemon-Strategy-Game`
 
 Pokemon strategy game for Computer Programming 3 final project
