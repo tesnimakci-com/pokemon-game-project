@@ -3,17 +3,17 @@
 
 #include "game_structs.h"
 
-void initializeTypes(Type types[]);
+int initializeTypes(Type types[]);
 
 int initializeMoves(Move **moves, int *moveCount, Type types[]);
 
-void initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]);
+int initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]);
 
 float calculateDamage(Pokemon attacker , Pokemon defender , Move move);
 
 void applyDamage(Pokemon *attacker, Pokemon *defender, Move move, RoundLog *log);
 
-void initialize(Player *player1, Player *player2,
+int initialize(Player *player1, Player *player2,
     Move **moves, int *moveCount,
     Pokemon **pokemons, int *pokemonCount,
     Type types[]);

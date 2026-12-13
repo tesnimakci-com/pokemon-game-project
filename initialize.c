@@ -3,12 +3,12 @@
 #include <string.h>
 #include "functions.h"
 
-void initializeTypes(Type types[]){
+int initializeTypes(Type types[]){
     FILE *file = fopen("types.txt", "r");
 
     if (file == NULL){
         printf("Error opening types.txt\n");
-        return;
+        return 0;
     }
 
     int i;
@@ -31,14 +31,15 @@ void initializeTypes(Type types[]){
     }
 
     fclose(file);
+    return 1;
 }
 
-void initializeMoves(Move **moves, int *moveCount, Type types[]){
+int initializeMoves(Move **moves, int *moveCount, Type types[]){
     FILE *file = fopen("moves.txt", "r");
 
     if (file == NULL){
         printf("Error opening moves.txt\n");
-        return;
+        return 0;
     }
 
     *moveCount = 0;
@@ -56,7 +57,7 @@ void initializeMoves(Move **moves, int *moveCount, Type types[]){
     if (*moves == NULL){
         printf("Memory allocation error!\n");
         fclose(file);
-        return;
+        return 0;
     }
 
     int i;
@@ -89,14 +90,15 @@ void initializeMoves(Move **moves, int *moveCount, Type types[]){
     }
 
     fclose(file);
+    return 1;
 }
 
-void initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]){
+int initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]){
     FILE *file = fopen("pokemon.txt", "r");
 
     if (file == NULL){
         printf("Error opening pokemon.txt\n");
-        return;
+        return 0;
     }
     *pokemonCount = 0;
 
@@ -113,10 +115,10 @@ void initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]){
     if (*pokemons == NULL){
         printf("Memory allocation error!\n");
         fclose(file);
-        return;
+        return 0;
     }
         int i;
-         int j;
+        int j;
 
     char type1Name[50];
     char type2Name[50];
@@ -149,9 +151,10 @@ void initializePokemons(Pokemon **pokemons, int *pokemonCount, Type types[]){
 
         if (strcmp(type2Name, "None") == 0){
             strcpy((*pokemons)[i].types[1].name, "None");
-        }
+    }
 
         (*pokemons)[i].currentHP = (*pokemons)[i].maxHP;
     }
         fclose(file);
+        return 1;
 }
