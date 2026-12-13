@@ -43,7 +43,7 @@ float calculateDamage(Pokemon attacker, Pokemon defender, Move move){
     float damage;
     float typeMultiplier1;
     float typeMultiplier2;
-    int criticalHit;
+   
 
 
 
@@ -62,10 +62,7 @@ float calculateDamage(Pokemon attacker, Pokemon defender, Move move){
     if (strcmp(move.type.name, attacker.types[0].name) == 0 || strcmp(move.type.name, attacker.types[1].name) == 0){
         damage = damage * 1.5;
     }
-    criticalHit = rand() % 100;
-    if (criticalHit < 10){
-        damage = damage * 2;
-    }
+    
     return damage;
 }
 
@@ -76,13 +73,15 @@ void applyDamage(Pokemon *attacker, Pokemon *defender, Move move, RoundLog *log)
 
     defender->currentHP -= (int)damage;
 
+   
+
+    printf("%s used %s!\n", attacker->name, move.name);
+    printf("%s took %.2f damage!\n", defender->name, damage);
+
     if (defender->currentHP <= 0){
     defender->currentHP = 0;
     printf("%s fainted!\n", defender->name);
     }
-
-    printf("%s used %s!\n", attacker->name, move.name);
-    printf("%s took %.2f damage!\n", defender->name, damage);
     
     char damageLog[200];
     snprintf(damageLog, sizeof(damageLog),
@@ -537,7 +536,7 @@ if (action2 == 2){
     }
 
     if (action2 == 1 &&
-        player1->Pokemons[player1->currentIndex].currentHP > 0){
+        player2->Pokemons[player2->currentIndex].currentHP > 0){
 
         int distance = calculateDistance(player2->position, player1->position);
 
@@ -553,7 +552,8 @@ if (action2 == 2){
 }
 else{
 
-    if (action2 == 1){
+    if (action2 == 1 &&
+    player1->Pokemons[player1->currentIndex].currentHP > 0){
         int distance = calculateDistance(player2->position, player1->position);
 
         if (distance <= move2.range){
@@ -588,31 +588,17 @@ else{
     if (player1->Pokemons[player1->currentIndex].currentHP <= 0 &&
         hasPokemonAlive(*player1)){
 
-    int i;
-    int choice;
+    int j;
 
-    printf("\nYour Pokemon fainted! Choose a new Pokemon:\n");
+for (j = 1; j <= 6; j++){
+    int nextIndex = (player1->currentIndex + j) % 6;
 
-    for (i = 0; i < 6; i++){
-        if (player1->Pokemons[i].currentHP > 0){
-            printf("%d. %s (HP: %d/%d)\n",
-                   i + 1,
-                   player1->Pokemons[i].name,
-                   player1->Pokemons[i].currentHP,
-                   player1->Pokemons[i].maxHP);
-        }
+    if (player1->Pokemons[nextIndex].currentHP > 0){
+        player1->currentIndex = nextIndex;
+
+        break;
     }
-
-    printf("Choose a Pokemon (1-6): ");
-    scanf("%d", &choice);
-
-    while (choice < 1 || choice > 6 ||
-           player1->Pokemons[choice - 1].currentHP <= 0){
-        printf("Invalid choice! Choose an available Pokemon: ");
-        scanf("%d", &choice);
-    }
-
-    player1->currentIndex = choice - 1;
+}
 
     char switchLog[100];
 
@@ -630,31 +616,17 @@ else{
     if (player2->Pokemons[player2->currentIndex].currentHP <= 0 &&
     hasPokemonAlive(*player2)){
 
-    int i;
-    int choice;
+    int j;
 
-    printf("\nYour Pokemon fainted! Choose a new Pokemon:\n");
+for (j = 1; j <= 6; j++){
+    int nextIndex = (player2->currentIndex + j) % 6;
 
-    for (i = 0; i < 6; i++){
-        if (player2->Pokemons[i].currentHP > 0){
-            printf("%d. %s (HP: %d/%d)\n",
-                   i + 1,
-                   player2->Pokemons[i].name,
-                   player2->Pokemons[i].currentHP,
-                   player2->Pokemons[i].maxHP);
-        }
+    if (player2->Pokemons[nextIndex].currentHP > 0){
+        player2->currentIndex = nextIndex;
+
+        break;
     }
-
-    printf("Choose a Pokemon (1-6): ");
-    scanf("%d", &choice);
-
-    while (choice < 1 || choice > 6 ||
-           player2->Pokemons[choice - 1].currentHP <= 0){
-        printf("Invalid choice! Choose an available Pokemon: ");
-        scanf("%d", &choice);
-    }
-
-    player2->currentIndex = choice - 1;
+}
 
     char switchLog[100];
 
@@ -706,30 +678,9 @@ int main(){
     return 1;
 }
 
-           int i;
-    
-    printf("\n%s's Team:\n", player1.name);
-    for (i = 0; i < 6; i++){
-        printf("%d. %s\n", i + 1 , player1.Pokemons[i].name);
-        int j;
-        for (j = 0; j < 4; j++){
-            printf("  - %s\n", player1.Pokemons[i].moves[j].name);
-        }
-    }
-    printf("\n%s's Team:\n", player2.name);
-    for (i = 0; i < 6; i++){
-        printf("%d. %s\n", i + 1, player2.Pokemons[i].name);
-        int j;
-        for (j = 0; j < 4; j++){
-            printf("  - %s\n", player2.Pokemons[i].moves[j].name);
-        }
-    }
   printf("\n---- BATTLE START ----\n");
 
   game(&player1, &player2);
-
-    printf("Total Moves: %d\n", moveCount);
-    printf("Total Pokemons: %d\n", pokemonCount);
 
    
 freeMemory(moves, pokemons);
